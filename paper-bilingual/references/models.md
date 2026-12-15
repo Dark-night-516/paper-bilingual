@@ -1,6 +1,10 @@
 # 模型配置
 
-在终端用安装指南中的 init-config 创建私有配置，保留仓库中的公开模板不变。默认填写 models.custom 下的 url 和 model，api_key_env 只填环境变量名，不能填密钥。`translation_model` 指向 `models` 中的一个名称，可增加多个模型并切换默认项。默认所有自动任务使用该模型。可用 `roles` 为不同任务选模型：
+首次安装后可双击 `~/.local/share/paper-bilingual/Configure.command`。例如服务商文档给出的请求地址为 `https://api.example.org/v1/chat/completions`，示例请求体为 `{"model":"example-model","messages":[]}`，第一项填完整地址，第二项填 `example-model`。这是格式示意，需换成实际值。不要填聊天网页、带令牌的链接或仅到 /v1 的根地址。核对目标主机后输入 yes。密钥只在系统提示中输入，不会出现在命令参数中。配置过程不试译。
+
+向导只修改原始空白副本。已配置的远程模型如需更换密钥，请在本机“钥匙串访问”中按模型项 `api_key_keychain_service` 所示的确切名称找到对应项目。更换服务商时请使用新的钥匙串项目，不要把原服务商密钥发给新地址。
+
+手动安装时用[安装指南](install.md)中的 init-config 创建私有配置，保留仓库中的公开模板不变。默认填写 models.custom 下的 url 和 model，api_key_env 只填环境变量名，不能填密钥。`translation_model` 指向 `models` 中的一个名称，可增加多个模型并切换默认项。默认所有自动任务使用该模型。可用 `roles` 为不同任务选模型：
 
 ```json
 "roles": {"translation":"cheap", "analysis":"strong", "summary":"strong", "quality":"strong"}

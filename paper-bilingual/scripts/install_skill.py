@@ -10,12 +10,14 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
-from portable import release_files, update_runtime
+from portable import default_target, release_files, update_runtime
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--destination", help="默认使用 CODEX_HOME/skills/paper-bilingual")
+    parser.add_argument(
+        "--destination", help="新装默认使用 ~/.agents/skills/paper-bilingual，更新沿用旧位置"
+    )
     parser.add_argument("--python", help="记录本机已经验证的运行环境 Python 路径，不包含在分享包")
     parser.add_argument(
         "--update", action="store_true", help="备份并更新技能代码，保留本机运行配置和其他用户文件"
@@ -25,12 +27,17 @@ def main():
     parser.add_argument("--check", action="store_true", help="只读比对安装目录与源码")
     args = parser.parse_args()
     source = Path(__file__).resolve().parents[1]
-    codex_home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
-    target = (
-        Path(args.destination).expanduser().absolute()
-        if args.destination
-        else codex_home / "skills" / source.name
+    codex_home = (
+        Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser().absolute()
     )
+    try:
+        target = (
+            Path(args.destination).expanduser().absolute()
+            if args.destination
+            else default_target(Path.home(), codex_home)
+        )
+    except ValueError as exc:
+        parser.error(str(exc))
     if target.is_symlink():
         parser.error("安装目录不能为链接。")
     target = target.resolve()
@@ -48,7 +55,12 @@ def main():
     if target.exists():
         backup_root = (
             codex_home / "skill-backups"
-            if target.parent == codex_home / "skills"
+            if target.parent
+            in (
+                codex_home / "skills",
+                Path.home() / ".agents/skills",
+                Path.home() / ".codex/skills",
+            )
             else target.parent / "skill-backups"
         )
         backup = backup_root / (target.name + "-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f"))

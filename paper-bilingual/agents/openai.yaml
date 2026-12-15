@@ -1,4 +1,4 @@
 interface:
   display_name: "英文论文双语翻译"
-  short_description: "批量翻译英文 PDF，跨 Agent 恢复异常，中文命名并分类导入 Zotero，核验后清理临时文件"
-  default_prompt: "使用 $paper-bilingual 批量处理这些英文 PDF。持续监督并恢复可修复异常，生成中文题名命名的左右双语 PDF，建立独立内容分类，将原文与双语 PDF 导入 Zotero 为托管附件。核验后清理本批次临时文件，最终提供任务处理总结报告。"
+  short_description: "英文论文左右对照、中文证据摘要、断点恢复与可选 Zotero 归档"
+  default_prompt: "使用 $paper-bilingual 先检查本机是否已准备好处理一篇英文 PDF。告诉我下一步需要做什么。不要调用翻译接口或写入 Zotero。"

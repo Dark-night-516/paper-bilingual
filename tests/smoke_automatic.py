@@ -1,5 +1,6 @@
 """Real PDF engine and automatic runner, deterministic local HTTP model stub."""
 
+import argparse
 import http.server
 import json
 import subprocess
@@ -18,7 +19,16 @@ from engine.paperlib import write_json
 
 
 def main():
-    base = Path(tempfile.mkdtemp(prefix="bilingual-run-check-"))
+    parser = argparse.ArgumentParser(description="用合成论文和本机模拟接口验证排版，无需 API Key")
+    parser.add_argument(
+        "cli", nargs="?", type=Path, default=ROOT / "paper-bilingual/scripts/paper.py"
+    )
+    parser.add_argument("--demo-dir", type=Path, help="在此目录下新建独立样例，保留双语 PDF 和摘要")
+    args = parser.parse_args()
+    if args.demo_dir:
+        args.demo_dir = args.demo_dir.expanduser().resolve()
+        args.demo_dir.mkdir(parents=True, mode=0o700, exist_ok=True)
+    base = Path(tempfile.mkdtemp(prefix="bilingual-run-check-", dir=args.demo_dir))
     source, job = base / "source.pdf", base / "job"
     fixture(source)
     seen = []
@@ -101,11 +111,8 @@ def main():
     write_json(base / "config.json", config)
     command = [
         sys.executable,
-        str(
-            Path(sys.argv[1]).resolve()
-            if len(sys.argv) > 1
-            else ROOT / "paper-bilingual/scripts/paper.py"
-        ),
+        "-B",
+        str(args.cli.resolve()),
         "run",
         str(source),
         "--job",
@@ -139,9 +146,26 @@ def main():
         reused = subprocess.run(command, capture_output=True, text=True, timeout=30)
         assert reused.returncode == 0 and json.loads(reused.stdout)["reused_completed_job"]
         assert len(seen) == count
+        if args.demo_dir:
+            for name in ("summary.pdf", "summary.md"):
+                assert (job / name).stat().st_size > 0, name
+            print(
+                json.dumps(
+                    {
+                        "demo": "passed",
+                        "translation": "local dictionary",
+                        "external_model_requests": 0,
+                        "bilingual_pdf": str(job / "bilingual.pdf"),
+                        "summary_pdf": str(job / "summary.pdf"),
+                        "note": "合成论文与预设译文。仅验证本机流程，未验证你的接口或翻译质量。",
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            return
         edits = base / "updates.json"
         write_json(edits, [{"source": "Abstract", "translation": "内容提要"}])
-        repair = [*command[:2], "repair", "--repairs", str(edits), *command[4:]]
+        repair = [*command[:3], "repair", "--repairs", str(edits), *command[5:]]
         updated = subprocess.run(repair, capture_output=True, text=True, timeout=30)
         assert updated.returncode == 0, updated.stdout + updated.stderr
         regenerated = subprocess.run(command, capture_output=True, text=True, timeout=600)

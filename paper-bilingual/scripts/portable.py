@@ -42,6 +42,7 @@ FILES = (
     "scripts/engine/supervision.py",
     "scripts/engine/zotero_duplicates.py",
     "scripts/engine/zotero_import.js",
+    "scripts/configure.py",
     "scripts/install_skill.py",
     "scripts/paper.py",
     "scripts/portable.py",
@@ -51,6 +52,18 @@ FILES = (
 
 # Only the reviewed public template can be distributed, even if someone edits it in place.
 TEMPLATE_SHA256 = "6da3bf09bb6cee0c6c457bb4d3d4867352a6ca3176515275792c363ede25b32e"
+
+
+def default_target(home, codex_home):
+    """Use the current user location for new installs. Never shadow an existing copy."""
+    candidates = [
+        folder.expanduser().absolute() / "skills/paper-bilingual"
+        for folder in (home / ".agents", codex_home, home / ".codex")
+    ]
+    existing = {p.resolve(): p for p in candidates if p.exists() or p.is_symlink()}
+    if len(existing) > 1:
+        raise ValueError("检测到多个安装位置。请核对来源，用 --destination 明确指定目标。")
+    return next(iter(existing.values()), candidates[0])
 
 
 def public_template(skill):

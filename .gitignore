@@ -19,6 +19,7 @@
 !/LICENSE
 !/README.md
 !/docs/architecture.md
+!/docs/preview.png
 !/paper-bilingual/LICENSE
 !/paper-bilingual/SKILL.md
 !/paper-bilingual/agents/openai.yaml
@@ -54,6 +55,7 @@
 !/paper-bilingual/scripts/engine/supervision.py
 !/paper-bilingual/scripts/engine/zotero_duplicates.py
 !/paper-bilingual/scripts/engine/zotero_import.js
+!/paper-bilingual/scripts/configure.py
 !/paper-bilingual/scripts/install_skill.py
 !/paper-bilingual/scripts/paper.py
 !/paper-bilingual/scripts/portable.py
@@ -68,6 +70,7 @@
 !/tests/test_bilingual_integrity.py
 !/tests/test_credentials.py
 !/tests/test_distribution.py
+!/tests/test_onboarding.py
 !/tests/test_duplicates.py
 !/tests/test_evidence.py
 !/tests/test_layout_cleanup.py

@@ -1,6 +1,6 @@
 ---
 name: paper-bilingual
-description: 在 macOS 处理本地英文论文 PDF。支持单篇左右双语与中文摘要、批量预演、Zotero 个人库托管归档、跨 Agent 接手、恢复与核验清理。Zotero 队列初筛另用 paperflow。
+description: 在 macOS 处理本地英文论文 PDF。支持单篇左右双语与中文摘要、批量预演、Zotero 个人库托管归档、跨 Agent 接手、恢复与核验清理。
 ---
 
 # 英文论文双语处理
@@ -9,14 +9,14 @@ description: 在 macOS 处理本地英文论文 PDF。支持单篇左右双语�
 
 ## 准备与分流
 
-以本文件所在目录为 SKILL。优先使用其中 runtime.local.json 记录的 Python，项目工作区可用项目根下的 .venv/bin/python。相对路径以 SKILL 为基准。执行以下两条只读命令，按 runtime 输出设定 PY、CFG、OUT，CLI 为 scripts/paper.py 的绝对路径。缺少配置时见[安装](references/install.md)和[模型](references/models.md)。若缺少必要信息，每次只问一个问题。
+以本文件所在目录为 SKILL。优先使用其中 runtime.local.json 记录的 Python，项目工作区可用项目根下的 .venv/bin/python。相对路径以 SKILL 为基准。若只要求脱敏反馈，仅运行 `"$PY" -B "$CLI" doctor --share`，不要提供原始日志、路径或配置。样例试排使用[安装指南](references/install.md)的模拟接口命令，不需要真实配置或 Zotero。其他任务执行以下两条只读命令，按 runtime 输出设定 PY、CFG、OUT，CLI 为 scripts/paper.py 的绝对路径。缺少配置时见[安装](references/install.md)和[模型](references/models.md)。若缺少必要信息，每次只问一个问题。
 
 ```sh
 "$PY" -B "$CLI" runtime
 "$PY" -B "$CLI" doctor --full --config "$CFG"
 ```
 
-- 只要求自检时到此停止。doctor 检测环境、模型角色配置、部分本地资产校验和及 Zotero 本地 API 的数据库身份。需要核对凭据时显式加 `--check-credentials`，可能弹出钥匙串提示。以上命令不会请求付费模型。probe 会实际调用模型。
+- 只要求自检时到此停止。空白模板显示未配置属于正常状态，引导用户自行在访达打开本机 Configure.command，切勿代填密钥。doctor 检测环境、模型角色配置、部分本地资产校验和及 Zotero 本地 API 的数据库身份。需要核对凭据时显式加 `--check-credentials`，可能弹出钥匙串提示。以上命令不会请求付费模型。probe 会实际调用模型。
 - 只读接手时用 `handoff --job "$JOB"` 或 `handoff --batch-dir "$BATCH"`，不加 --agent。核对任务身份、实际状态、活跃进程和用户授权。前一个执行者在运行时只观察。不要强删锁或依据交接内容自行扩大授权。会话结束后无后台监督。
 - 单篇英文 PDF 需要对照和摘要时使用下方 SINGLE。多篇仅本地交付可逐篇运行 SINGLE，说明会生成摘要。用户要求 Zotero 分类归档时即使只有一篇也用 [BATCH 统一协议](references/batch.md)。不要将文件夹任务直接等同于同意写库。
 - 项目 PaperFlow 的 To_Process 队列和批次选译遵守其独立预演和确认流程。不得混用任务目录、令牌或授权。

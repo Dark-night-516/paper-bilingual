@@ -44,6 +44,9 @@ def main():
     p.add_argument("--config", required=True)
     p = sub.add_parser("doctor", help="检查运行环境，--full 校验版面资产并读取 Zotero 身份")
     p.add_argument("--full", action="store_true")
+    p.add_argument(
+        "--share", action="store_true", help="仅输出适合反馈的本机状态，不查询 Zotero 或读取密钥"
+    )
     p.add_argument("--config")
     p.add_argument(
         "--check-credentials", action="store_true", help="可能触发钥匙串授权，仅报告是否可用"
@@ -301,6 +304,45 @@ def main():
     if args.command == "doctor":
         from engine import VERSION
 
+        report = {
+            "engine_version": VERSION,
+            "platform": platform.system(),
+            "python": sys.version.split()[0],
+            "dependencies": {
+                m: importlib.util.find_spec(m) is not None
+                for m in ("pymupdf", "babeldoc", "Vision", "bitstring")
+            },
+        }
+        if args.share:
+            if args.full or args.check_credentials:
+                parser.error("--share 请单独使用，不能同时检查凭据或查询 Zotero。")
+            # Only allowlisted booleans leave this path, including on malformed local input.
+            try:
+                from engine.model_client import load_config
+
+                config = args.config or runtime_paths()["config"]
+                for role in ("translation", "analysis", "summary", "quality"):
+                    load_config(config, role)
+                ready = True
+            except (
+                ImportError,
+                ValueError,
+                RuntimeError,
+                KeyError,
+                TypeError,
+                OSError,
+                AttributeError,
+            ):
+                ready = False
+            emit(
+                {
+                    **report,
+                    "model_config_valid": ready,
+                    "model_requests": 0,
+                    "note": "仅检查依赖是否存在和配置格式，未检查密钥、连通性、排版资产或 Zotero。",
+                }
+            )
+            return
         details = {}
         if args.full or args.check_credentials:
             from engine.supervision import diagnostic
@@ -309,17 +351,10 @@ def main():
             if not config:
                 raise ValueError("请指定 --config 或提供 runtime.local.json。")
             details = diagnostic(config, args.check_credentials)
-
         emit(
             {
-                "engine_version": VERSION,
-                "platform": platform.system(),
-                "python": sys.version.split()[0],
+                **report,
                 "executable": sys.executable,
-                "dependencies": {
-                    m: importlib.util.find_spec(m) is not None
-                    for m in ("pymupdf", "babeldoc", "Vision")
-                },
                 "note": "基础检查只检测 Python 包。可用 --full --config 检查本地运行条件。",
                 **details,
             }
