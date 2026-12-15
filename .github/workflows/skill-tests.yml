@@ -1,0 +1,22 @@
+name: Standalone skill
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install PyMuPDF==1.28.2
+      - name: Test with no network or credentials
+        run: |
+          sudo unshare --net -- "$PWD/.venv/bin/python" -B -m unittest discover -s tests -v
+          node tests/smoke_zotero_import.mjs

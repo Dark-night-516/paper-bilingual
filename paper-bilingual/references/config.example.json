@@ -1,0 +1,50 @@
+{
+  "translation_model": "custom",
+  "models": {
+    "custom": {
+      "protocol": "openai",
+      "url": "",
+      "model": "",
+      "api_key_env": "PAPER_TRANSLATOR_API_KEY",
+      "max_tokens_field": "max_tokens",
+      "extra_body": {}
+    },
+    "local": {
+      "protocol": "openai",
+      "url": "http://localhost:8000/v1/chat/completions",
+      "model": "replace-with-your-local-model-name",
+      "api_key_env": ""
+    },
+    "custom-json-example": {
+      "protocol": "json_http",
+      "url": "https://replace-with-your-server.example/translate",
+      "model": "replace-with-your-model-name",
+      "api_key_env": "PAPER_TRANSLATOR_API_KEY",
+      "request_template": {
+        "model": "${model}",
+        "prompt": "${prompt}",
+        "stream": false,
+        "max_new_tokens": 4096
+      },
+      "response_pointer": "/text"
+    }
+  },
+  "limits": {
+    "max_requests_per_document": 300,
+    "max_input_characters_per_document": 1200000,
+    "max_input_characters_per_call": 24000,
+    "max_output_tokens_per_call": 4096,
+    "attempts_per_call": 2,
+    "timeout_seconds": 90,
+    "min_interval_seconds": 0.3
+  },
+  "glossary": {},
+  "workflow": {
+    "batch_items": 12,
+    "batch_characters": 6000,
+    "repair_rounds": 1,
+    "table_cells": true,
+    "semantic_quality": true,
+    "ocr": "auto"
+  }
+}

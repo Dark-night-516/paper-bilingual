@@ -1,0 +1,4 @@
+# PDF/layout engine is pinned; transitive versions are recorded after validation.
+babeldoc==0.6.4
+PyMuPDF==1.28.2
+bitstring==4.4.0
