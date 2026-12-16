@@ -39,6 +39,17 @@ flowchart TD
 
 ## 验证与维护
 
+在完整仓库根目录执行以下命令。安装位置有变化时，请按 runtime.local.json 调整 Python 路径。Node.js 用于模拟导入测试。
+
+```sh
+PY="$HOME/.local/share/paper-bilingual/runtime/bin/python"
+"$PY" -B -m unittest discover -s tests
+node tests/smoke_zotero_import.mjs
+"$PY" -B tools/package_skill.py
+```
+
+打包脚本只复制清单中的技能文件，文件名包含内容哈希。完整试排需要仓库中的 tests 目录。
+
 - Python 单元测试使用临时目录、合成论文和模拟接口。macOS 的 Vision 用例需要安装桥接包及系统权限。Linux 持续集成仅覆盖通用逻辑。
 - 在本机安装完整依赖和版面资产后，可运行 `"$PY" -B tests/smoke_automatic.py` 与 `"$PY" -B tests/smoke_batch.py`。两者调用 BabelDOC，使用本机回环端口模拟模型。批量测试止于待复核的导入计划，不写入真实文献库。
 - `node tests/smoke_zotero_import.mjs` 在内存中验证备用导入脚本。真实服务的费用、翻译质量、授权及跨设备同步需另行验证。

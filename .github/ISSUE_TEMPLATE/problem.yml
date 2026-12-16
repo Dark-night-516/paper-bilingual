@@ -1,0 +1,44 @@
+name: "使用问题 / Bug report"
+description: "安装、试排、翻译或归档失败 / Installation, demo, translation or archiving"
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用合成样例或可公开的最小步骤复现。不要上传论文、密钥、接口地址、配置、完整日志、个人路径或 Zotero 库信息。
+        Use a synthetic example. Omit papers, secrets, endpoints, configs, full logs, local paths and library details.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 发生在哪一步？ / Where did it fail?
+      options:
+        - 安装或更新 / Install or update
+        - 无密钥试排 / Local demo
+        - 模型设置 / Model setup
+        - 翻译、排版或摘要 / Translation, layout or summary
+        - 批量任务或 Zotero / Batch or Zotero
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 如何复现？ / How can we reproduce it?
+      description: 说明最少步骤、预期结果和实际表现。 / Include minimal steps, expected result and actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境 / Environment
+      description: |
+        填写 macOS 版本、芯片和技能版本。若已安装，可让 Codex 只运行 doctor --share，检查脱敏结果后再粘贴。
+        Include macOS, chip and skill version. If installed, review the output of doctor --share before pasting it.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认 / Privacy
+      options:
+        - label: 我已检查并移除敏感信息。 / I have removed sensitive information.
+          required: true

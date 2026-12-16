@@ -10,6 +10,8 @@ FILES = (
     "LICENSE",
     "SKILL.md",
     "agents/openai.yaml",
+    "assets/book.svg",
+    "assets/book.png",
     "references/batch.md",
     "references/config.example.json",
     "references/install.md",

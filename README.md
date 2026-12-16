@@ -1,65 +1,62 @@
-# paper-bilingual
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/compact.png">
+  <img src="docs/banner.png" alt="paper-bilingual · 英文论文双语对照与中文摘要" width="100%">
+</picture>
 
-把一篇英文论文交给 Mac 上的 Codex，得到**左英右中的对照 PDF** 和一份**能回到原文找证据的中文摘要**。中断后可以接着处理。需要整理多篇论文时，还可以预演查重、分类和 Zotero 个人库归档。
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="paper-bilingual/references/install.md">安装与排错</a> · <a href="https://github.com/Dark-night-516/paper-bilingual/issues/new/choose">反馈</a></p>
 
-![合成论文第一页的上半部。英文在左，中文在右，矢量图形保留在对应位置](docs/preview.png)
+<p align="center"><img src="docs/status.svg" width="350" alt="macOS · Codex Skill · Beta · AGPL v3"></p>
 
-上图来自仓库的合成测试，使用预设译文。你可以在自己的 Mac 上跑出这份样例，**无需翻译 API Key，也无需安装 Zotero**。处理真实论文时需要自备兼容模型，外部服务可能计费。Codex 的使用额度另计。
+把英文论文交给 Mac 上的 Codex，得到**左英右中的双语 PDF** 和**标出原文页码、段落编号的中文摘要**。
 
-## 第一次用，复制给 Codex
+<picture>
+  <source media="(max-width: 760px), (prefers-reduced-motion: reduce)" srcset="docs/mobile.png">
+  <img src="docs/demo.gif" width="100%" alt="双语对照示意。合成摘要的证据编号 p0001-b0001 对应第一页的英文标题。">
+</picture>
 
-在 Mac 上打开 Codex，选一个可以存放项目的目录。将下面整段发给它。先查看准备运行的命令，再按需允许下载依赖和写入自己的技能目录。
+合成示例使用预设译文。红线示意如何从 `p0001-b0001` 找回第 1 页的标题。[查看实际双语 PDF 截图](docs/preview.png) · [查看静态示意图](docs/mobile.png)
 
-```text
-请帮我在 Mac 安装 paper-bilingual，并且只试跑合成样例。
-从 https://github.com/Dark-night-516/paper-bilingual.git 获取源码到新目录，已有可信副本可直接用。
-阅读 paper-bilingual/references/install.md，检查 macOS 和 Python 3.11 至 3.13，优先找现有 3.12。
-在仓库根目录用该解释器执行 paper-bilingual/scripts/setup.py --install。
-如果已装过，先检查，不要覆盖或自动升级。不要改系统 Python。
-按安装指南用已安装的技能运行 tests/smoke_automatic.py 的 --demo-dir 示例。
-不索取或读取我的密钥，不调用真实翻译服务，不碰我的论文或 Zotero。
-分别报告安装、样例、真实接口的状态，给我可点击的双语 PDF、摘要和 Configure.command 路径。
-遇到错误先解释卡在哪一步，不要把模拟翻译当成真实接口已可用。
-```
+## 复制给 Codex，先试一篇
 
-实测环境为 Apple Silicon 和 Python 3.12。其他芯片与版本组合需验证。首次安装要下载 Python 依赖，首次排版还可能下载版面模型和字体。样例会启动仅监听本机的模拟服务。想自己执行命令或只安装不试排，见[安装与排错](paper-bilingual/references/install.md)。
-
-## 翻译自己的论文
-
-1. **准备接口。** 从服务商的开发者控制台或实验室管理员处取得完整 Chat Completions 地址、模型 ID 和 API Key。仅有聊天网页账号时，先确认是否提供 API。已有本机兼容服务也可以用。
-2. **在 Mac 填写。** 在访达按 `⌘⇧G`，粘贴 `~/.local/share/paper-bilingual/`，双击 `Configure.command`。按提示输入地址和模型 ID，核对服务商后确认。仅在系统密码提示中输入 Key，输入时不显示字符。密钥存入 macOS 钥匙串。不要发给 Codex 或填写到仓库。自定义协议、已有配置或更换密钥见[模型设置](paper-bilingual/references/models.md)。
-3. **新建 Codex 对话。** 先发第一句。自检仅验证本机条件。确认允许将文本发给服务商并接受可能的费用后，附上可分享的英文 PDF，发送第二句。
+在 Codex 里选一个项目目录，发送下面整段。**试排无需翻译 API Key 或 Zotero**。首次需联网下载依赖、排版模型和字体。
 
 ```text
-$paper-bilingual 只做本地自检，检查模型配置和凭据是否可用。不要调用模型或写入 Zotero。
+请在 Mac 上安装 paper-bilingual，按仓库安装指南只试跑合成示例。
+优先使用本地完整源码，否则克隆到新目录：
+https://github.com/Dark-night-516/paper-bilingual.git
+已有安装先检查，不覆盖，不改系统 Python。
+不读密钥和个人论文，不访问真实翻译服务或 Zotero。
+用已安装的技能运行 --demo-dir 示例并返回两份 PDF。
+```
+
+**试排通过意味着什么？** 打开 `bilingual.pdf` 可以对照阅读，`summary.pdf` 可以核对摘要出处。试排不检测真实翻译接口，也不代表实际译文质量。已在 Apple Silicon 和 Python 3.12 上用已有依赖验证，尚未验证全新 Mac 从零安装。暂不支持 Windows。
+
+## 换成自己的论文
+
+1. **准备模型。** 从服务商或实验室取得完整的 Chat Completions 地址、模型 ID 和所需密钥。真实翻译会向所选服务发送论文文本，可能计费。请先确认有权处理该论文。Codex 使用额度另计。
+2. **在 Mac 本机配置。** 首次按推荐方式安装后，在访达按 `⌘⇧G`，粘贴 `~/.local/share/paper-bilingual/`，双击 `Configure.command`。核对目标主机后，仅在系统密码提示中输入 Key，密钥由 macOS 钥匙串保存。不要粘贴到聊天或仓库。[自定义接口与旧配置](paper-bilingual/references/models.md)
+3. **新建 Codex 对话。** 先发下面的自检指令。确认模型和费用后，再附上英文 PDF，发送第二条指令。
+
+```text
+$paper-bilingual 只检查本机依赖、模型配置和凭据是否可用。
+不要试译或写入 Zotero。
 ```
 
 ```text
-$paper-bilingual 翻译我附上的一篇英文 PDF，生成左右双语 PDF 和中文摘要。只保存到本机，告诉我哪些页需要复核。
+$paper-bilingual 翻译我附上的一篇英文 PDF，生成双语 PDF 和中文摘要。
+只保存在本机，告诉我哪些页需要复核。
 ```
 
-## 常见任务
+## 继续阅读或整理文献
 
-| 需求 | 可以直接对 Codex 说 |
-| --- | --- |
-| 实际测通接口，可能计费 | 只用内置测试句试译一次，不发送论文。 |
-| 中断后恢复 | 先检查这个任务目录和已用额度，告诉我是否能从断点继续，暂不重跑。 |
-| 批量整理 | 先预演这个文件夹，列出查重结果和待处理清单，不翻译、不写入 Zotero。 |
-| 反馈安装问题 | 运行 `doctor --share`，只给我脱敏自检结果和失败步骤。 |
+- **中断后继续**　把原任务目录交给 Codex，先检查进度、完整性和已用额度。保留目录和缓存可减少重复请求。
+- **多篇归档**　先让 Codex 预演文件夹并列出查重结果。只有明确授权后才将原文和译文作为托管附件导入 Zotero 个人库。[批量流程](paper-bilingual/references/batch.md)
+- **发现问题**　请 Codex 仅运行 `doctor --share`，检查脱敏结果后再[提交反馈](https://github.com/Dark-night-516/paper-bilingual/issues/new/choose)。不要上传论文、配置、个人路径或完整日志。
 
-PDF 解析、OCR 和排版在本机运行。实际调用模型会发送正文、边界候选、摘要证据和抽查片段。任务目录和缓存可能含论文内容。Zotero 归档会将原文和译文交给 Zotero，需另行授权。复杂公式、表格、扫描页及摘要结论请对照原文复核。
+PDF 解析、OCR 和排版在本机运行。模型可能收到正文、边界候选、摘要证据和抽查片段。工作目录与缓存可能包含原文和模型返回。公式、表格、扫描页及摘要结论请对照原文复核。
 
-## 文档与开发
+## 开发与许可
 
-[技能流程](paper-bilingual/SKILL.md) · [批量与归档](paper-bilingual/references/batch.md) · [架构和恢复](docs/architecture.md) · [依赖与来源](paper-bilingual/references/sources.md) · [AGPL v3](LICENSE)
+[技能说明](paper-bilingual/SKILL.md) · [架构与恢复](docs/architecture.md) · [测试与打包](docs/architecture.md#验证与维护) · [依赖与来源](paper-bilingual/references/sources.md) · [AGPL v3](LICENSE)
 
-在仓库根目录运行测试和打包。Node.js 仅用于下面的导入脚本测试。
-
-```sh
-PY="$HOME/.local/share/paper-bilingual/runtime/bin/python"
-"$PY" -B -m unittest discover -s tests
-node tests/smoke_zotero_import.mjs
-"$PY" -B tools/package_skill.py
-```
-
-`dist/` 里的版本化 ZIP 只包含清单中的技能源码、模板和许可。完整样例和测试请使用仓库源码。分享前检查差异，勿直接压缩工作目录或安装目录。反馈时只提交脱敏的错误描述和可复现的合成样例，切勿上传论文、配置、完整日志或钥匙串截图。
+试排请使用包含 `tests/` 的完整源码。精简技能包只包含安装所需文件，不含示例。分享时请使用经过检查的源码或打包脚本生成的 ZIP，勿直接压缩个人工作目录。

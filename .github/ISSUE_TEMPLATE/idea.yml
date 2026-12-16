@@ -1,0 +1,23 @@
+name: "功能建议 / Feature request"
+description: "希望简化哪一步？ / Which step would you simplify?"
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        只描述使用场景，无需提供论文、密钥、个人路径或配置。
+        Describe your workflow without including papers, credentials, paths or configuration.
+  - type: textarea
+    id: need
+    attributes:
+      label: 想完成什么？ / What are you trying to do?
+      description: 说明现在卡在哪里。 / Explain what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期待的结果 / Desired outcome
+      description: 用一个可公开的例子说明。 / A shareable example is enough.
+    validations:
+      required: true

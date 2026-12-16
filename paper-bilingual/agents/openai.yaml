@@ -1,4 +1,7 @@
 interface:
   display_name: "英文论文双语翻译"
+  icon_small: "./assets/book.svg"
+  icon_large: "./assets/book.png"
+  brand_color: "#1D3557"
   short_description: "英文论文左右对照、中文证据摘要、断点恢复与可选 Zotero 归档"
   default_prompt: "使用 $paper-bilingual 先检查本机是否已准备好处理一篇英文 PDF。告诉我下一步需要做什么。不要调用翻译接口或写入 Zotero。"
